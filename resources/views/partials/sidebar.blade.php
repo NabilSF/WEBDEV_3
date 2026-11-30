@@ -1,0 +1,77 @@
+<aside class="inv-sidebar" id="invSidebar" aria-label="Navigasi Utama">
+    <div class="d-flex align-items-center justify-content-between">
+        <a href="{{ route('dashboard') }}" class="inv-sidebar-brand flex-grow-1">
+            <div class="inv-brand-icon">
+                <i class="bi bi-pc-display"></i>
+            </div>
+            <div>
+                <div class="inv-brand-title">Inventra</div>
+                <div class="inv-brand-subtitle">Lab Komputer PTIK UNS</div>
+            </div>
+        </a>
+        <button type="button" class="btn btn-link text-white d-lg-none me-2" id="invSidebarClose" aria-label="Tutup menu">
+            <i class="bi bi-x-lg fs-5"></i>
+        </button>
+    </div>
+
+    <nav class="inv-sidebar-nav">
+        <div class="inv-nav-section">Menu Utama (UTS)</div>
+
+        <a href="{{ route('dashboard') }}"
+           class="inv-nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{{ route('inventories.index') }}"
+           class="inv-nav-link {{ request()->routeIs('inventories.*') ? 'active' : '' }}">
+            <i class="bi bi-box-seam-fill"></i>
+            <span>Inventaris Alat</span>
+        </a>
+
+        <a href="{{ route('categories.index') }}"
+           class="inv-nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}">
+            <i class="bi bi-tags-fill"></i>
+            <span>Kategori</span>
+        </a>
+
+        <a href="{{ route('locations.index') }}"
+           class="inv-nav-link {{ request()->routeIs('locations.*') ? 'active' : '' }}">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Lokasi Penyimpanan</span>
+        </a>
+
+        <div class="inv-nav-section mt-3">Tahap Lanjutan (UAS)</div>
+
+        <span class="inv-nav-link disabled" tabindex="-1" aria-disabled="true"
+              data-bs-toggle="tooltip" data-bs-placement="right" title="Direncanakan pada milestone UAS">
+            <i class="bi bi-clipboard-check"></i>
+            <span>Peminjaman</span>
+            <span class="inv-badge-soon">Segera</span>
+        </span>
+
+        <span class="inv-nav-link disabled" tabindex="-1" aria-disabled="true"
+              data-bs-toggle="tooltip" data-bs-placement="right" title="Direncanakan pada milestone UAS">
+            <i class="bi bi-arrow-return-left"></i>
+            <span>Pengembalian</span>
+            <span class="inv-badge-soon">Segera</span>
+        </span>
+
+        <span class="inv-nav-link disabled" tabindex="-1" aria-disabled="true"
+              data-bs-toggle="tooltip" data-bs-placement="right" title="Direncanakan pada milestone UAS">
+            <i class="bi bi-file-earmark-bar-graph"></i>
+            <span>Laporan</span>
+            <span class="inv-badge-soon">Segera</span>
+        </span>
+    </nav>
+
+    <div class="inv-sidebar-footer">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check text-info"></i>
+            <div>
+                <div class="text-white fw-semibold" style="font-size: 0.78rem;">Mode Pratinjau UI</div>
+                <div>Siap integrasi Backend &amp; Spatie</div>
+            </div>
+        </div>
+    </div>
+</aside>
