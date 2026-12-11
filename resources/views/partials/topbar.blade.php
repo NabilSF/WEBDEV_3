@@ -24,7 +24,7 @@
             <div class="inv-user-avatar">AL</div>
             <div class="lh-sm pe-1">
                 <div class="fw-semibold text-dark" style="font-size: 0.82rem;">Admin Lab</div>
-                <div class="text-muted" style="font-size: 0.7rem;">Role: admin (UTS)</div>
+                <div class="text-muted" style="font-size: 0.7rem;">Role: admin</div>
             </div>
         </div>
 

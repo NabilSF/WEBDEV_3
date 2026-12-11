@@ -15,7 +15,7 @@
     </div>
 
     <nav class="inv-sidebar-nav">
-        <div class="inv-nav-section">Menu Utama (UTS)</div>
+        <div class="inv-nav-section">Menu Utama</div>
 
         <a href="{{ route('dashboard') }}"
            class="inv-nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -64,14 +64,4 @@
             <span class="inv-badge-soon">Segera</span>
         </span>
     </nav>
-
-    <div class="inv-sidebar-footer">
-        <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-shield-check text-info"></i>
-            <div>
-                <div class="text-white fw-semibold" style="font-size: 0.78rem;">Mode Pratinjau UI</div>
-                <div>Siap integrasi Backend &amp; Spatie</div>
-            </div>
-        </div>
-    </div>
 </aside>
