@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
+use App\Models\Inventory;
 use App\Models\Location;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -106,6 +108,30 @@ class LocationCrudTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertDatabaseMissing('locations', [
+            'id' => $location->id,
+        ]);
+    }
+
+    public function test_cannot_delete_location_still_used_by_inventory(): void
+    {
+        $category = Category::create(['name' => 'Perangkat Jaringan']);
+        $location = Location::create(['name' => 'Lab Jaringan']);
+
+        Inventory::create([
+            'code' => 'PTIK-NET-100',
+            'name' => 'Router MikroTik',
+            'category_id' => $category->id,
+            'location_id' => $location->id,
+            'quantity' => 5,
+            'condition' => 'Baik',
+        ]);
+
+        $response = $this->delete(route('locations.destroy', $location));
+
+        $response->assertRedirect(route('locations.index'))
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseHas('locations', [
             'id' => $location->id,
         ]);
     }
