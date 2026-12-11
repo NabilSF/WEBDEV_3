@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\FrontendPreviewController;
+use App\Http\Controllers\LocationController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -23,14 +24,7 @@ Route::prefix('categories')->name('categories.')->group(function (): void {
     Route::delete('/{category}', [FrontendPreviewController::class, 'categoriesDestroy'])->name('destroy');
 });
 
-Route::prefix('locations')->name('locations.')->group(function (): void {
-    Route::get('/', [FrontendPreviewController::class, 'locationsIndex'])->name('index');
-    Route::get('/create', [FrontendPreviewController::class, 'locationsCreate'])->name('create');
-    Route::post('/', [FrontendPreviewController::class, 'locationsStore'])->name('store');
-    Route::get('/{location}/edit', [FrontendPreviewController::class, 'locationsEdit'])->name('edit');
-    Route::put('/{location}', [FrontendPreviewController::class, 'locationsUpdate'])->name('update');
-    Route::delete('/{location}', [FrontendPreviewController::class, 'locationsDestroy'])->name('destroy');
-});
+Route::resource('locations', LocationController::class)->except(['show']);
 
 Route::prefix('inventories')->name('inventories.')->group(function (): void {
     Route::get('/', [FrontendPreviewController::class, 'inventoriesIndex'])->name('index');
