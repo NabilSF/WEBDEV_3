@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 420" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">Peralatan laboratorium yang dapat dipinjam</title>
+  <desc id="description">Ilustrasi vector komputer desktop, router, proyektor, webcam, dan kit kabel jaringan.</desc>
+  <defs>
+    <linearGradient id="monitorScreen" x1="225" y1="100" x2="400" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF8FF"/>
+      <stop offset="1" stop-color="#D8F1E6"/>
+    </linearGradient>
+    <linearGradient id="projectorTop" x1="50" y1="290" x2="208" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FCFF"/>
+      <stop offset="1" stop-color="#C9E5F2"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#073B59" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <circle cx="326" cy="205" r="177" fill="#8ED8E8" fill-opacity=".24"/>
+  <circle cx="496" cy="101" r="58" fill="#9EE4ED" fill-opacity=".18"/>
+  <circle cx="146" cy="103" r="42" fill="#B8E9E8" fill-opacity=".16"/>
+  <ellipse cx="321" cy="375" rx="250" ry="17" fill="#073B59" fill-opacity=".22"/>
+
+  <!-- Desktop tower -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="152" width="112" height="207" rx="18" fill="#123F5A"/>
+    <rect x="57" y="166" width="88" height="178" rx="12" fill="#1A5874"/>
+    <rect x="69" y="181" width="64" height="94" rx="8" fill="#0D344D"/>
+    <path d="M79 196h44M79 207h44M79 218h44M79 229h44M79 240h44M79 251h44" stroke="#317B91" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="112" cy="299" r="10" fill="#2ECF9A"/>
+    <circle cx="112" cy="299" r="4" fill="#E7FFF5"/>
+    <rect x="69" y="321" width="29" height="5" rx="2.5" fill="#7FB7C8"/>
+  </g>
+
+  <!-- Monitor -->
+  <g filter="url(#shadow)">
+    <rect x="171" y="94" width="266" height="196" rx="23" fill="#0D405B"/>
+    <rect x="184" y="107" width="240" height="168" rx="15" fill="url(#monitorScreen)"/>
+    <rect x="199" y="122" width="210" height="116" rx="11" fill="#FFFFFF"/>
+    <rect x="214" y="137" width="46" height="86" rx="8" fill="#E7F1FA"/>
+    <rect x="222" y="146" width="30" height="30" rx="15" fill="#1A8EAB"/>
+    <path d="m232 160 6 6 12-14" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="222" y="185" width="30" height="5" rx="2.5" fill="#9CB4C9"/>
+    <rect x="222" y="196" width="23" height="5" rx="2.5" fill="#C4D4E4"/>
+    <rect x="273" y="141" width="119" height="9" rx="4.5" fill="#0F83A6"/>
+    <rect x="273" y="160" width="94" height="7" rx="3.5" fill="#C3D5E9"/>
+    <rect x="273" y="177" width="105" height="7" rx="3.5" fill="#D8E5F0"/>
+    <rect x="273" y="194" width="73" height="7" rx="3.5" fill="#D8E5F0"/>
+    <rect x="240" y="291" width="128" height="12" rx="6" fill="#BCD9EB"/>
+    <path d="M278 290h53l15 31h-83l15-31Z" fill="#D7EAF3"/>
+    <rect x="234" y="318" width="140" height="13" rx="6.5" fill="#CDE3ED"/>
+  </g>
+
+  <!-- Webcam -->
+  <g filter="url(#shadow)">
+    <rect x="270" y="78" width="67" height="20" rx="10" fill="#123F5A"/>
+    <circle cx="303.5" cy="88" r="6" fill="#39C6B0"/>
+    <circle cx="303.5" cy="88" r="2.5" fill="#E8FFFD"/>
+  </g>
+
+  <!-- Router -->
+  <g filter="url(#shadow)">
+    <path d="m465 155-13-66a7 7 0 0 1 14-3l17 67m81 5 14-66a7 7 0 0 0-14-3l-18 67" stroke="#123F5A" stroke-width="10" stroke-linecap="round"/>
+    <rect x="439" y="151" width="145" height="72" rx="19" fill="#154D69"/>
+    <rect x="451" y="163" width="121" height="49" rx="14" fill="#1E6B83"/>
+    <circle cx="468" cy="190" r="4" fill="#54E0AA"/>
+    <circle cx="485" cy="190" r="4" fill="#54E0AA"/>
+    <circle cx="502" cy="190" r="4" fill="#54E0AA"/>
+    <circle cx="519" cy="190" r="4" fill="#54E0AA"/>
+    <circle cx="536" cy="190" r="4" fill="#54E0AA"/>
+  </g>
+
+  <!-- Projector -->
+  <g filter="url(#shadow)">
+    <rect x="62" y="290" width="161" height="77" rx="19" fill="url(#projectorTop)"/>
+    <path d="M62 315h161v33a19 19 0 0 1-19 19H81a19 19 0 0 1-19-19v-33Z" fill="#D7E8F0"/>
+    <circle cx="184" cy="329" r="22" fill="#B8D8E7"/>
+    <circle cx="184" cy="329" r="14" fill="#1A5874"/>
+    <circle cx="184" cy="329" r="8" fill="#65BED0"/>
+    <circle cx="184" cy="329" r="3" fill="#E7FBFF"/>
+    <rect x="82" y="309" width="45" height="6" rx="3" fill="#8CB5C4"/>
+    <rect x="82" y="325" width="28" height="5" rx="2.5" fill="#B1CBD7"/>
+    <rect x="82" y="345" width="19" height="6" rx="3" fill="#184D68"/>
+    <rect x="108" y="345" width="19" height="6" rx="3" fill="#184D68"/>
+  </g>
+
+  <!-- Cable and crimping kit -->
+  <g filter="url(#shadow)">
+    <rect x="405" y="272" width="171" height="98" rx="18" fill="#143F5A"/>
+    <rect x="416" y="282" width="149" height="77" rx="13" fill="#F6FAFC"/>
+    <rect x="427" y="293" width="126" height="20" rx="8" fill="#E2EDF3"/>
+    <path d="m438 337 13-18 14 18-6 7h-15l-6-7Z" fill="#EF5C55"/>
+    <path d="m452 319 4-8 6 2 4 22-6 4-8-20Z" fill="#CF3D43"/>
+    <rect x="478" y="321" width="27" height="28" rx="6" fill="#1592AC"/>
+    <rect x="511" y="321" width="27" height="28" rx="6" fill="#1592AC"/>
+    <path d="M485 331h13m20 0h13" stroke="#D8FFF1" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="433" cy="302" r="3" fill="#FFCB4A"/>
+    <circle cx="443" cy="302" r="3" fill="#FFCB4A"/>
+    <circle cx="453" cy="302" r="3" fill="#FFCB4A"/>
+  </g>
+
+  <circle cx="554" cy="264" r="23" fill="#FFCA4A"/>
+  <path d="m554 249 4.5 9.2 10.2 1.5-7.4 7.2 1.8 10.2-9.1-4.8-9.1 4.8 1.7-10.2-7.4-7.2 10.3-1.5 4.5-9.2Z" fill="#FFFFFF"/>
+</svg>
