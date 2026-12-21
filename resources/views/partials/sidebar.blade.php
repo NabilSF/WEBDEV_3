@@ -41,14 +41,20 @@
             <span>Lokasi Penyimpanan</span>
         </a>
 
-        <div class="inv-nav-section mt-3">Tahap Lanjutan (UAS)</div>
+        @php
+            $pendingLoansCount = \App\Models\Loan::where('status', \App\Support\MahasiswaLoanStatus::MENUNGGU)->count();
+        @endphp
 
-        <span class="inv-nav-link disabled" tabindex="-1" aria-disabled="true"
-              data-bs-toggle="tooltip" data-bs-placement="right" title="Direncanakan pada milestone UAS">
-            <i class="bi bi-clipboard-check"></i>
+        <a href="{{ route('admin.loans.index') }}"
+           class="inv-nav-link {{ request()->routeIs('admin.loans.*') ? 'active' : '' }}">
+            <i class="bi bi-clipboard-check-fill"></i>
             <span>Peminjaman</span>
-            <span class="inv-badge-soon">Segera</span>
-        </span>
+            @if ($pendingLoansCount > 0)
+                <span class="badge bg-warning text-dark ms-auto rounded-pill">{{ $pendingLoansCount }}</span>
+            @endif
+        </a>
+
+        <div class="inv-nav-section mt-3">Tahap Lanjutan (UAS)</div>
 
         <span class="inv-nav-link disabled" tabindex="-1" aria-disabled="true"
               data-bs-toggle="tooltip" data-bs-placement="right" title="Direncanakan pada milestone UAS">

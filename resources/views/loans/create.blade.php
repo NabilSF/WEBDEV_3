@@ -25,6 +25,7 @@
         <div class="card-body p-4">
 
             <form action="{{ route('loans.store') }}" method="POST">
+                @csrf
 
                 <div class="row g-3">
 
@@ -121,5 +122,4 @@
     </div>
 
 </div>
-    @csrf
 @endsection

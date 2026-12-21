@@ -530,3 +530,40 @@ body {
         padding: 1.25rem 1rem 2rem;
     }
 }
+
+
+/* ---------- Loan Status Badges (Admin) ---------- */
+.inv-loan-menunggu {
+    background-color: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+.inv-loan-menunggu::before { background-color: #d97706; }
+
+.inv-loan-disetujui {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+.inv-loan-disetujui::before { background-color: #059669; }
+
+.inv-loan-ditolak {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+.inv-loan-ditolak::before { background-color: #dc2626; }
+
+.inv-loan-dipinjam {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+.inv-loan-dipinjam::before { background-color: #2563eb; }
+
+.inv-loan-selesai {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+.inv-loan-selesai::before { background-color: #64748b; }

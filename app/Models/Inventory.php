@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Support\MahasiswaLoanStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Inventory extends Model
 {
@@ -40,6 +42,43 @@ class Inventory extends Model
     public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);
+    }
+
+    public function loans(): HasMany
+    {
+        return $this->hasMany(Loan::class);
+    }
+
+    public function activeLoans(): HasMany
+    {
+        return $this->hasMany(Loan::class)->whereIn('status', [
+            MahasiswaLoanStatus::DISETUJUI,
+            MahasiswaLoanStatus::DIPINJAM,
+        ]);
+    }
+
+    public function scopeWithAvailableStock(Builder $query): Builder
+    {
+        return $query->withSum('activeLoans', 'jumlah');
+    }
+
+    public function reservedQuantity(): int
+    {
+        if (array_key_exists('active_loans_sum_jumlah', $this->attributes)) {
+            return (int) ($this->attributes['active_loans_sum_jumlah'] ?? 0);
+        }
+
+        return (int) $this->activeLoans()->sum('jumlah');
+    }
+
+    public function availableQuantity(): int
+    {
+        return max(0, (int) $this->quantity - $this->reservedQuantity());
+    }
+
+    public function isBorrowable(): bool
+    {
+        return $this->condition === 'Baik' && $this->availableQuantity() > 0;
     }
 
     public function scopeSearch(Builder $query, ?string $keyword): Builder
