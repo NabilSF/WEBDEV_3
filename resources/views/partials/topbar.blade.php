@@ -21,22 +21,18 @@
 
     <div class="d-flex align-items-center gap-2">
         <div class="inv-user-pill d-none sm-flex d-sm-inline-flex">
-            <div class="inv-user-avatar">AL</div>
+            <div class="inv-user-avatar">{{ collect(explode(' ', auth()->user()->name))->map(fn ($part) => mb_substr($part, 0, 1))->take(2)->implode('') }}</div>
             <div class="lh-sm pe-1">
-                <div class="fw-semibold text-dark" style="font-size: 0.82rem;">Admin Lab</div>
-                <div class="text-muted" style="font-size: 0.7rem;">Role: admin</div>
+                <div class="fw-semibold text-dark" style="font-size: 0.82rem;">{{ auth()->user()->name }}</div>
+                <div class="text-muted" style="font-size: 0.7rem;">Role: {{ auth()->user()->getRoleNames()->join(', ') }}</div>
             </div>
         </div>
 
-        <button type="button"
-                class="btn btn-outline-secondary btn-sm"
-                disabled
-                data-bs-toggle="tooltip"
-                data-bs-placement="bottom"
-                title="Autentikasi & logout akan aktif pada tahap UAS">
-            <i class="bi bi-box-arrow-right me-1"></i>
-            <span class="d-none d-md-inline">Keluar</span>
-            <span class="badge text-bg-light border ms-1 d-none d-md-inline" style="font-size: 0.65rem;">UAS</span>
-        </button>
+        <form method="POST" action="{{ route('admin.logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-md-inline">Keluar</span>
+            </button>
+        </form>
     </div>
 </header>

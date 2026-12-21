@@ -30,6 +30,9 @@
                 <a href="{{ route('locations.create') }}" class="btn btn-outline-light btn-sm px-3 py-2">
                     <i class="bi bi-geo-alt-fill me-1"></i>Lokasi Baru
                 </a>
+                <a href="{{ route('admin.students.index') }}" class="btn btn-outline-light btn-sm px-3 py-2">
+                    <i class="bi bi-people-fill me-1"></i>Mahasiswa
+                </a>
             </div>
         </div>
     </div>
@@ -199,5 +202,56 @@
                 @endif
             </div>
         </div>
+    </div>
+
+    <div class="inv-card mt-4">
+        <div class="inv-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div>
+                <h2 class="h6 fw-bold mb-1 text-dark"><i class="bi bi-clipboard-check me-2 text-primary"></i>Peminjaman Terbaru</h2>
+                <p class="text-muted small mb-0">Daftar mahasiswa yang mengajukan peminjaman alat.</p>
+            </div>
+            <a href="{{ route('admin.loans.index') }}" class="btn btn-sm btn-light border fw-semibold">Semua Peminjaman <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+
+        @if ($recentLoans->isNotEmpty())
+            <div class="table-responsive">
+                <table class="table inv-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Mahasiswa</th>
+                            <th>Alat</th>
+                            <th class="text-center">Jumlah</th>
+                            <th>Jadwal</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($recentLoans as $loan)
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold text-dark">{{ $loan->nama }}</div>
+                                    <div class="text-muted small">NIM: {{ $loan->nim }}</div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark">{{ $loan->inventory?->name ?? $loan->barang }}</div>
+                                    @if ($loan->inventory)<span class="inv-code-badge">{{ $loan->inventory->code }}</span>@endif
+                                </td>
+                                <td class="text-center">{{ $loan->jumlah ?? 1 }}</td>
+                                <td class="text-muted small">{{ \App\Support\MahasiswaLoanStatus::formatDate($loan->tanggal_peminjaman) }}<br>{{ \App\Support\MahasiswaLoanStatus::formatTime($loan->jam_mulai) }}&ndash;{{ \App\Support\MahasiswaLoanStatus::formatTime($loan->jam_selesai) }} WIB</td>
+                                <td>@include('partials.loan-status-badge', ['status' => $loan->status])</td>
+                                <td class="text-end"><a href="{{ route('admin.loans.show', $loan) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye me-1"></i>Detail</a></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <div class="inv-empty-state py-4">
+                <div class="inv-empty-icon"><i class="bi bi-clipboard-check"></i></div>
+                <h3 class="h6 fw-bold text-dark">Belum ada peminjaman</h3>
+                <p class="small mb-0">Pengajuan mahasiswa akan muncul di bagian ini.</p>
+            </div>
+        @endif
     </div>
 @endsection

@@ -54,6 +54,12 @@
             @endif
         </a>
 
+        <a href="{{ route('admin.students.index') }}"
+           class="inv-nav-link {{ request()->routeIs('admin.students.*') ? 'active' : '' }}">
+            <i class="bi bi-people-fill"></i>
+            <span>Mahasiswa</span>
+        </a>
+
         <div class="inv-nav-section mt-3">Tahap Lanjutan (UAS)</div>
 
         <span class="inv-nav-link disabled" tabindex="-1" aria-disabled="true"

@@ -20,7 +20,7 @@ Route::prefix('mahasiswa')->name('mahasiswa.')->group(function (): void {
     Route::get('/masuk', [AuthController::class, 'login'])->name('login');
     Route::post('/masuk', [AuthController::class, 'authenticate'])->name('authenticate');
 
-    Route::middleware(EnsureStudentSession::class)->group(function (): void {
+    Route::middleware(['auth', 'role:mahasiswa', EnsureStudentSession::class])->group(function (): void {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/katalog', [CatalogController::class, 'index'])->name('catalog');
         Route::get('/riwayat', [HistoryController::class, 'index'])->name('history');

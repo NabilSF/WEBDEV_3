@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminLoanController;
+use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\FrontendPreviewController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\LocationController;
@@ -19,11 +21,32 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'landing')
     ->name('landing');
 
-// Dashboard Admin
+Route::prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/masuk', [AdminAuthController::class, 'login'])->name('login');
+    Route::post('/masuk', [AdminAuthController::class, 'authenticate'])->name('login.submit');
+    Route::post('/keluar', [AdminAuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+    Route::middleware(['auth', 'role:admin'])->group(function (): void {
+        Route::resource('mahasiswa', StudentController::class)
+            ->names('students')
+            ->parameters(['mahasiswa' => 'student'])
+            ->except(['show']);
+
+        Route::prefix('peminjaman')->name('loans.')->group(function (): void {
+            Route::get('/', [AdminLoanController::class, 'index'])->name('index');
+            Route::get('/{loan}', [AdminLoanController::class, 'show'])->name('show');
+            Route::patch('/{loan}/approve', [AdminLoanController::class, 'approve'])->name('approve');
+            Route::patch('/{loan}/reject', [AdminLoanController::class, 'reject'])->name('reject');
+        });
+    });
+});
+
 Route::get('/admin', [FrontendPreviewController::class, 'dashboard'])
+    ->middleware(['auth', 'role:admin'])
     ->name('dashboard');
 
-// Kategori
+// Modul operasional hanya untuk admin.
+Route::middleware(['auth', 'role:admin'])->group(function (): void {
 Route::prefix('categories')->name('categories.')->group(function (): void {
     Route::get('/', [FrontendPreviewController::class, 'categoriesIndex'])->name('index');
     Route::get('/create', [FrontendPreviewController::class, 'categoriesCreate'])->name('create');
@@ -38,21 +61,16 @@ Route::resource('locations', LocationController::class)->except(['show']);
 
 // Inventaris
 Route::resource('inventories', InventoryController::class);
+});
 
 // Peminjaman
 // Peminjaman
 Route::get('/peminjaman/create', [LoanController::class, 'create'])
+    ->middleware(['auth', 'role:mahasiswa'])
     ->name('loans.create');
 
 Route::post('/peminjaman', [LoanController::class, 'store'])
+    ->middleware(['auth', 'role:mahasiswa'])
     ->name('loans.store');
-
-// Pengelolaan Peminjaman (Admin)
-Route::prefix('admin/peminjaman')->name('admin.loans.')->group(function (): void {
-    Route::get('/', [AdminLoanController::class, 'index'])->name('index');
-    Route::get('/{loan}', [AdminLoanController::class, 'show'])->name('show');
-    Route::patch('/{loan}/approve', [AdminLoanController::class, 'approve'])->name('approve');
-    Route::patch('/{loan}/reject', [AdminLoanController::class, 'reject'])->name('reject');
-});
 
 require __DIR__.'/mahasiswa.php';

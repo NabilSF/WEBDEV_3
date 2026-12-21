@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Loan;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -37,6 +38,7 @@ class FrontendPreviewController extends Controller
         }
 
         return view('dashboard.index', [
+            'recentLoans' => Loan::with('inventory')->latest('id')->limit(8)->get(),
             'stats' => [
                 'total_inventories' => count($inventories),
                 'total_units' => $totalUnits,
