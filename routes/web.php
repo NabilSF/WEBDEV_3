@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\LoanReturnController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\LabClearanceController;
 use App\Http\Controllers\FrontendPreviewController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\LocationController;
@@ -33,6 +34,9 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             ->names('students')
             ->parameters(['mahasiswa' => 'student'])
             ->except(['show']);
+        Route::get('/mahasiswa/{student}/surat-bebas-lab', [LabClearanceController::class, 'show'])->name('clearance.show');
+        Route::post('/mahasiswa/{student}/surat-bebas-lab', [LabClearanceController::class, 'issue'])->name('clearance.issue');
+        Route::get('/surat-bebas-lab/{letter}/unduh', [LabClearanceController::class, 'download'])->name('clearance.download');
 
         // BL-09 Pengembalian — daftar alat yang masih dipinjam + riwayat
         Route::get('/pengembalian', [LoanReturnController::class, 'index'])->name('returns.index');

@@ -52,6 +52,7 @@
                                 <td class="text-center"><span class="badge rounded-pill text-bg-light border text-dark">{{ $student->loans_count }}</span></td>
                                 <td class="text-end">
                                     <div class="d-inline-flex gap-1">
+                                        <a href="{{ route('admin.clearance.show', $student) }}" class="btn btn-sm btn-outline-success" title="Surat bebas lab"><i class="bi bi-file-earmark-pdf"></i></a>
                                         <a href="{{ route('admin.students.edit', $student) }}" class="btn btn-sm btn-outline-primary" title="Edit mahasiswa"><i class="bi bi-pencil-square"></i></a>
                                         <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#invDeleteModal" data-delete-url="{{ route('admin.students.destroy', $student) }}" data-delete-name="{{ $student->name }} ({{ $student->nim }})" data-delete-type="Akun mahasiswa" title="Hapus mahasiswa"><i class="bi bi-trash"></i></button>
                                     </div>
