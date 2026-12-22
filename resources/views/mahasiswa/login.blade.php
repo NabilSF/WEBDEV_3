@@ -412,6 +412,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Masuk sebagai admin
           </a>
         </p>
+        <a href="{{ route('landing') }}" class="inline-flex items-center justify-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke beranda Inventra</span>
+        </a>
       </footer>
     </section>
   </main>

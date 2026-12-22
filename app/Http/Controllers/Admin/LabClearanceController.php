@@ -7,7 +7,6 @@ use App\Models\LabClearanceLetter;
 use App\Models\Loan;
 use App\Models\User;
 use App\Support\MahasiswaLoanStatus;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -37,9 +36,8 @@ class LabClearanceController extends Controller
     public function issue(Request $request, User $student): RedirectResponse
     {
         abort_unless($student->hasRole('mahasiswa') && $student->nim, 404);
-        $validated = $request->validate(['address' => ['required', 'string', 'max:1000']]);
 
-        $letter = DB::transaction(function () use ($request, $student, $validated): LabClearanceLetter {
+        $letter = DB::transaction(function () use ($request, $student): LabClearanceLetter {
             $outstanding = Loan::query()->where('nim', $student->nim)
                 ->whereIn('status', [MahasiswaLoanStatus::MENUNGGU, MahasiswaLoanStatus::DISETUJUI, MahasiswaLoanStatus::DIPINJAM])
                 ->lockForUpdate()->exists();
@@ -51,7 +49,7 @@ class LabClearanceController extends Controller
                 'issued_by' => $request->user()->id,
                 'student_name' => $student->name,
                 'nim' => $student->nim,
-                'address' => trim($validated['address']),
+                'address' => '',
                 'letter_number' => '……/Lab. PTIK/'.str_pad((string) (LabClearanceLetter::whereYear('issued_at', $issuedAt->year)->count() + 1), 3, '0', STR_PAD_LEFT).'/'.$issuedAt->format('Y'),
                 'issued_at' => $issuedAt,
             ]);
@@ -64,8 +62,15 @@ class LabClearanceController extends Controller
 
     public function download(LabClearanceLetter $letter)
     {
-        return Pdf::loadView('admin.clearance.pdf', ['letter' => $letter])
-            ->setPaper('a4')
-            ->download('surat-bebas-lab-'.$letter->nim.'-'.$letter->issued_at->format('Ymd').'.pdf');
+        return $this->downloadOfficialTemplate($letter);
+    }
+
+    private function downloadOfficialTemplate(LabClearanceLetter $letter)
+    {
+        return response()->download(
+            base_path('Template_Surat_Bebas_Lab.docx'),
+            'Template_Surat_Bebas_Lab_'.$letter->nim.'.docx',
+            ['Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+        );
     }
 }

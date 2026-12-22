@@ -11,10 +11,10 @@
     <link rel="alternate icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 
-    {{-- Google Fonts: Plus Jakarta Sans --}}
+    {{-- Google Fonts: Nunito, mengikuti palet home Inventra --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     {{-- Bootstrap 5 & Bootstrap Icons --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -22,9 +22,11 @@
 
     {{-- Custom Inventra Stylesheet --}}
     <link href="{{ asset('css/inventra.css') }}" rel="stylesheet">
+    {{-- Palet hijau, krem, dan pink dari halaman home --}}
+    <link href="{{ asset('css/mahasiswa.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
-<body>
+<body class="theme-clover">
     <div class="inv-wrapper">
         {{-- Mobile Overlay --}}
         <div class="inv-sidebar-overlay" id="invSidebarOverlay"></div>

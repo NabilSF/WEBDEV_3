@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\LabClearanceLetter;
 use App\Models\Loan;
 use App\Support\MahasiswaLoanStatus;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -30,8 +29,10 @@ class LabClearanceController extends Controller
     {
         abort_unless($letter->student_id === $request->user()->id, 404);
 
-        return Pdf::loadView('admin.clearance.pdf', ['letter' => $letter])
-            ->setPaper('a4')
-            ->download('surat-bebas-lab-'.$letter->nim.'-'.$letter->issued_at->format('Ymd').'.pdf');
+        return response()->download(
+            base_path('Template_Surat_Bebas_Lab.docx'),
+            'Template_Surat_Bebas_Lab_'.$letter->nim.'.docx',
+            ['Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+        );
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Mahasiswa;
 use App\Http\Controllers\Controller;
 use App\Models\Inventory;
 use App\Models\Loan;
+use App\Models\LoanReturn;
 use App\Support\MahasiswaLoanStatus;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -32,6 +33,17 @@ class DashboardController extends Controller
             'ditolak' => (clone $loans)
                 ->where('status', MahasiswaLoanStatus::DITOLAK)
                 ->count(),
+        ];
+
+        $activeLoans = (clone $loans)
+            ->whereIn('status', MahasiswaLoanStatus::ACTIVE)
+            ->withSum('returns', 'quantity')
+            ->get();
+        $returnSummary = [
+            'outstanding' => $activeLoans->sum(fn (Loan $loan): int => $loan->outstandingQuantity()),
+            'returned' => (int) LoanReturn::query()
+                ->whereHas('loan', fn ($query) => $query->where('nim', $nim))
+                ->sum('quantity'),
         ];
 
         // Peminjaman terdekat
@@ -64,7 +76,7 @@ class DashboardController extends Controller
 
         return view(
             'mahasiswa.dashboard',
-            compact('stats', 'nextLoan', 'recentLoans', 'availableItems')
+            compact('stats', 'nextLoan', 'recentLoans', 'availableItems', 'returnSummary')
         );
     }
 }

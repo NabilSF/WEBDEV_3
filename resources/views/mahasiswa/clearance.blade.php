@@ -9,12 +9,12 @@
         </div>
 
         @if ($letters->isNotEmpty())
-            <div class="alert alert-success"><strong>Surat Anda sudah diterbitkan.</strong> Unduh PDF untuk diperiksa atau dicetak.</div>
+            <div class="alert alert-success"><strong>Status bebas laboratorium Anda sudah dikonfirmasi admin.</strong> Unduh template Word resmi, lalu isi nama, NIM, alamat, nomor surat, dan tanggal sesuai arahan laboratorium.</div>
             <div class="card border-0 shadow-sm mb-4"><div class="card-body">
                 @foreach ($letters as $letter)
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 {{ ! $loop->first ? 'border-top pt-3 mt-3' : '' }}">
                         <div><div class="fw-semibold">Nomor {{ $letter->letter_number }}</div><div class="small text-muted">Diterbitkan {{ $letter->issued_at->format('d/m/Y H:i') }}</div></div>
-                        <a class="btn btn-primary" href="{{ route('mahasiswa.clearance.download', $letter) }}"><i class="bi bi-download me-1"></i>Unduh PDF</a>
+                        <a class="btn btn-primary" href="{{ route('mahasiswa.clearance.download', $letter) }}"><i class="bi bi-download me-1"></i>Unduh template DOCX</a>
                     </div>
                 @endforeach
             </div></div>

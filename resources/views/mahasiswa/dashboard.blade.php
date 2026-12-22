@@ -78,6 +78,30 @@
         </div>
     </div>
 
+    {{-- Ringkasan pengembalian yang dicatat admin --}}
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+            <div class="inv-stat-card d-flex align-items-center justify-content-between gap-3">
+                <div>
+                    <div class="inv-stat-label">Unit Belum Dikembalikan</div>
+                    <div class="inv-stat-value">{{ $returnSummary['outstanding'] }}</div>
+                    <div class="text-muted small mt-1">Dari peminjaman aktif</div>
+                </div>
+                <div class="inv-stat-icon amber"><i class="bi bi-box-arrow-up-right"></i></div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="inv-stat-card d-flex align-items-center justify-content-between gap-3">
+                <div>
+                    <div class="inv-stat-label">Unit Sudah Dikembalikan</div>
+                    <div class="inv-stat-value">{{ $returnSummary['returned'] }}</div>
+                    <div class="text-muted small mt-1">Sesuai catatan petugas lab</div>
+                </div>
+                <div class="inv-stat-icon teal"><i class="bi bi-box-arrow-in-down-left"></i></div>
+            </div>
+        </div>
+    </div>
+
     <div class="row g-4">
         <div class="col-12 col-lg-8">
             {{-- Jadwal terdekat --}}

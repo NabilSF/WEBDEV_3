@@ -32,11 +32,8 @@
             @if ($outstanding->isEmpty())
                 <form method="POST" action="{{ route('admin.clearance.issue', $student) }}" class="mt-3">
                     @csrf
-                    <label for="address" class="form-label fw-semibold">Alamat mahasiswa (sesuai template)</label>
-                    <textarea id="address" name="address" class="form-control @error('address') is-invalid @enderror" rows="2" required>{{ old('address') }}</textarea>
-                    @error('address')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                    <p class="form-text">Dengan menerbitkan surat, Anda mengonfirmasi bahwa riwayat dan tanggungan di atas telah diperiksa.</p>
-                    <button class="btn btn-inv-primary"><i class="bi bi-file-earmark-pdf me-1"></i>Konfirmasi dan terbitkan PDF</button>
+                    <p class="form-text">Dengan menerbitkan surat, Anda mengonfirmasi bahwa riwayat dan tanggungan di atas telah diperiksa. Mahasiswa kemudian mengunduh template Word resmi dan mengisi kolom identitasnya.</p>
+                    <button class="btn btn-inv-primary"><i class="bi bi-file-earmark-check me-1"></i>Konfirmasi bebas lab</button>
                 </form>
             @endif
         </div>
@@ -47,7 +44,7 @@
         @forelse ($letters as $letter)
             <div class="px-4 py-3 border-top d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div><strong>{{ $letter->letter_number }}</strong><div class="small text-muted">{{ $letter->issued_at->format('d/m/Y H:i') }} oleh {{ $letter->issuer?->name ?? 'Admin' }}</div></div>
-                <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.clearance.download', $letter) }}"><i class="bi bi-download me-1"></i>Unduh PDF</a>
+                <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.clearance.download', $letter) }}"><i class="bi bi-download me-1"></i>Unduh template DOCX</a>
             </div>
         @empty
             <div class="p-4 text-muted small">Belum ada surat yang diterbitkan.</div>
