@@ -46,6 +46,14 @@
                         <dt class="col-sm-4 text-muted">Jumlah Unit</dt>
                         <dd class="col-sm-8 fw-semibold text-dark">{{ $loan->jumlah ?? 1 }} unit</dd>
 
+                        @if ($loan->returns->isNotEmpty() || $loan->isReturnable())
+                            <dt class="col-sm-4 text-muted">Sudah Dikembalikan</dt>
+                            <dd class="col-sm-8 fw-semibold text-success">{{ $loan->returnedQuantity() }} unit</dd>
+
+                            <dt class="col-sm-4 text-muted">Sisa Pinjaman</dt>
+                            <dd class="col-sm-8 fw-semibold {{ $loan->outstandingQuantity() > 0 ? 'text-warning' : 'text-dark' }}">{{ $loan->outstandingQuantity() }} unit</dd>
+                        @endif
+
                         <dt class="col-sm-4 text-muted">Tanggal Pinjam</dt>
                         <dd class="col-sm-8 text-dark">
                             {{ \App\Support\MahasiswaLoanStatus::formatDateLocalized($loan->tanggal_peminjaman) }}
@@ -102,19 +110,25 @@
                         </div>
 
                         <div class="row g-2 text-center">
-                            <div class="col-4">
+                            <div class="col-6 col-md-3">
                                 <div class="p-2 border rounded bg-light">
                                     <div class="text-muted small">Aset Fisik</div>
                                     <div class="fw-bold fs-5 text-dark">{{ $loan->inventory->quantity }}</div>
                                 </div>
                             </div>
-                            <div class="col-4">
+                            <div class="col-6 col-md-3">
                                 <div class="p-2 border rounded bg-light">
-                                    <div class="text-muted small">Sedang Dipesan</div>
+                                    <div class="text-muted small">Rusak</div>
+                                    <div class="fw-bold fs-5 text-danger">{{ $loan->inventory->damagedQuantity() }}</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="p-2 border rounded bg-light">
+                                    <div class="text-muted small">Sedang Dipinjam</div>
                                     <div class="fw-bold fs-5 text-warning">{{ $reserved }}</div>
                                 </div>
                             </div>
-                            <div class="col-4">
+                            <div class="col-6 col-md-3">
                                 <div class="p-2 border rounded bg-light">
                                     <div class="text-muted small">Stok Tersedia</div>
                                     <div class="fw-bold fs-5 {{ $available >= ($loan->jumlah ?? 1) ? 'text-success' : 'text-danger' }}">{{ $available }}</div>
@@ -135,6 +149,42 @@
                     @endif
                 </div>
             </div>
+
+            {{-- Riwayat Pengembalian (BL-09) --}}
+            @if ($loan->returns->isNotEmpty())
+                <div class="inv-card mt-4">
+                    <div class="inv-card-header d-flex justify-content-between align-items-center">
+                        <h2 class="h6 fw-bold mb-0 text-dark">
+                            <i class="bi bi-arrow-return-left me-2 text-primary"></i>Riwayat Pengembalian
+                        </h2>
+                        <span class="badge text-bg-light border text-muted">{{ $loan->returns->count() }} kali</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table inv-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Waktu Kembali</th>
+                                    <th class="text-center">Jumlah</th>
+                                    <th>Kondisi</th>
+                                    <th>Catatan</th>
+                                    <th>Dicatat Oleh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($loan->returns as $return)
+                                    <tr>
+                                        <td class="small text-nowrap">{{ $return->returned_at->format('d/m/Y H:i') }}</td>
+                                        <td class="text-center fw-semibold">{{ $return->quantity }}</td>
+                                        <td>@include('partials.condition-badge', ['condition' => $return->condition])</td>
+                                        <td class="small text-muted">{{ $return->notes ?: '-' }}</td>
+                                        <td class="small text-muted">{{ $return->recorder?->name ?? '-' }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            @endif
         </div>
 
         {{-- Panel Keputusan Admin --}}
@@ -206,6 +256,80 @@
                         </form>
                     </div>
                 </div>
+            @elseif ($loan->isReturnable())
+                {{-- Form Pencatatan Pengembalian (BL-09) --}}
+                <div class="inv-card">
+                    <div class="inv-card-header">
+                        <h2 class="h6 fw-bold mb-0 text-primary">
+                            <i class="bi bi-arrow-return-left me-2"></i>Catat Pengembalian
+                        </h2>
+                    </div>
+                    <div class="inv-card-body">
+                        <p class="text-muted small mb-3">
+                            Sisa pinjaman: <strong>{{ $loan->outstandingQuantity() }} unit</strong>.
+                            Pengembalian sebagian diperbolehkan. Unit yang kembali rusak tidak dihitung sebagai stok siap pinjam.
+                        </p>
+                        <form method="POST" action="{{ route('admin.loans.returns.store', $loan) }}" novalidate>
+                            @csrf
+
+                            <div class="mb-3">
+                                <label for="return_quantity" class="form-label small fw-semibold">
+                                    Jumlah Dikembalikan <span class="text-danger">*</span>
+                                </label>
+                                <input type="number" id="return_quantity" name="quantity"
+                                       min="1" max="{{ $loan->outstandingQuantity() }}"
+                                       value="{{ old('quantity', $loan->outstandingQuantity()) }}"
+                                       class="form-control form-control-sm @error('quantity') is-invalid @enderror">
+                                @error('quantity')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="return_condition" class="form-label small fw-semibold">
+                                    Kondisi Alat <span class="text-danger">*</span>
+                                </label>
+                                <select id="return_condition" name="condition"
+                                        class="form-select form-select-sm @error('condition') is-invalid @enderror">
+                                    @foreach (\App\Models\LoanReturn::CONDITIONS as $condition)
+                                        <option value="{{ $condition }}" @selected(old('condition', 'Baik') === $condition)>{{ $condition }}</option>
+                                    @endforeach
+                                </select>
+                                @error('condition')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="return_at" class="form-label small fw-semibold">
+                                    Tanggal &amp; Waktu Kembali <span class="text-danger">*</span>
+                                </label>
+                                <input type="datetime-local" id="return_at" name="returned_at"
+                                       value="{{ old('returned_at', now()->format('Y-m-d\TH:i')) }}"
+                                       class="form-control form-control-sm @error('returned_at') is-invalid @enderror">
+                                @error('returned_at')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="return_notes" class="form-label small fw-semibold">
+                                    Catatan Kerusakan <span class="text-muted fw-normal">(wajib jika rusak)</span>
+                                </label>
+                                <textarea id="return_notes" name="notes" rows="2"
+                                          class="form-control form-control-sm @error('notes') is-invalid @enderror"
+                                          placeholder="Contoh: Kabel HDMI terkelupas di ujung konektor.">{{ old('notes') }}</textarea>
+                                @error('notes')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-check2-square me-1"></i>Simpan Pengembalian
+                            </button>
+                        </form>
+                    </div>
+                </div>
             @else
                 <div class="inv-card">
                     <div class="inv-card-body text-center py-4">
@@ -214,7 +338,11 @@
                         </div>
                         <h2 class="h6 fw-bold text-dark mt-2">Pengajuan Sudah Diproses</h2>
                         <p class="text-muted small mb-0">
-                            Pengajuan ini tidak lagi berstatus menunggu persetujuan sehingga aksi setujui/tolak dinonaktifkan.
+                            @if ($loan->status === \App\Support\MahasiswaLoanStatus::SELESAI)
+                                Semua unit sudah dikembalikan. Riwayat pengembalian tercatat di sebelah kiri.
+                            @else
+                                Pengajuan ini tidak lagi berstatus menunggu persetujuan sehingga aksi setujui/tolak dinonaktifkan.
+                            @endif
                         </p>
                     </div>
                 </div>

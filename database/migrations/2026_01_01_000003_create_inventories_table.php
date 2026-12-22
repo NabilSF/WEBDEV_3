@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasTable('inventories')) {
+            return; // tabel sudah ada dari migration lama
+        }
+
         Schema::create('inventories', function (Blueprint $table): void {
             $table->id();
             $table->string('code', 50)->unique();

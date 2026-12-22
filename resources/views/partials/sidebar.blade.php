@@ -60,20 +60,23 @@
             <span>Mahasiswa</span>
         </a>
 
-        <div class="inv-nav-section mt-3">Tahap Lanjutan (UAS)</div>
+        @php
+            $activeLoansCount = \App\Models\Loan::whereIn('status', \App\Support\MahasiswaLoanStatus::ACTIVE)->count();
+        @endphp
 
-        <span class="inv-nav-link disabled" tabindex="-1" aria-disabled="true"
-              data-bs-toggle="tooltip" data-bs-placement="right" title="Direncanakan pada milestone UAS">
+        <a href="{{ route('admin.returns.index') }}"
+           class="inv-nav-link {{ request()->routeIs('admin.returns.*') ? 'active' : '' }}">
             <i class="bi bi-arrow-return-left"></i>
             <span>Pengembalian</span>
-            <span class="inv-badge-soon">Segera</span>
-        </span>
+            @if ($activeLoansCount > 0)
+                <span class="badge bg-info text-dark ms-auto rounded-pill" title="Peminjaman yang alatnya belum kembali semua">{{ $activeLoansCount }}</span>
+            @endif
+        </a>
 
-        <span class="inv-nav-link disabled" tabindex="-1" aria-disabled="true"
-              data-bs-toggle="tooltip" data-bs-placement="right" title="Direncanakan pada milestone UAS">
+        <a href="{{ route('admin.reports.index') }}"
+           class="inv-nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
             <i class="bi bi-file-earmark-bar-graph"></i>
             <span>Laporan</span>
-            <span class="inv-badge-soon">Segera</span>
-        </span>
+        </a>
     </nav>
 </aside>

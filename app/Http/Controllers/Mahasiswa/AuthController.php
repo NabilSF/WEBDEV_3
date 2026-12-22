@@ -67,11 +67,11 @@ class AuthController extends Controller
 
         $student->assignRole('mahasiswa');
 
-        Auth::login($student);
-        $request->session()->regenerate();
-
-        return redirect()->route('mahasiswa.dashboard')
-            ->with('success', 'Pendaftaran berhasil. Selamat datang di Inventra!');
+        // Setelah daftar, mahasiswa diarahkan ke halaman login (tidak langsung masuk).
+        // Email kampus diisikan otomatis ke form login lewat withInput().
+        return redirect()->route('mahasiswa.login')
+            ->withInput(['email' => $student->email])
+            ->with('success', 'Pendaftaran berhasil. Silakan masuk dengan email kampus dan password Anda.');
     }
 
     public function authenticate(Request $request): RedirectResponse

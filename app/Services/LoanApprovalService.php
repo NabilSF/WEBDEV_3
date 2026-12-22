@@ -47,20 +47,15 @@ class LoanApprovalService
                 ]);
             }
 
-            $reserved = (int) Loan::query()
-                ->where('inventory_id', $inventory->id)
-                ->whereIn('status', [
-                    MahasiswaLoanStatus::DISETUJUI,
-                    MahasiswaLoanStatus::DIPINJAM,
-                ])
-                ->sum('jumlah');
-
-            $available = max(0, (int) $inventory->quantity - $reserved);
+            // Stok siap pinjam = aset fisik - unit rusak - unit yang masih dipinjam
+            // (termasuk peminjaman "Sebagian Dikembalikan"). Rumus ada di model Inventory
+            // agar sama persis dengan yang ditampilkan di halaman admin (BR-01, BR-06, BR-07).
+            $available = $inventory->availableQuantity();
             $requested = max(1, (int) $lockedLoan->jumlah);
 
             if ($requested > $available) {
                 throw ValidationException::withMessages([
-                    'jumlah' => "Stok tersedia tidak mencukupi untuk {$inventory->name}. Diminta: {$requested} unit, tersedia: {$available} unit (total aset fisik: {$inventory->quantity} unit).",
+                    'jumlah' => "Stok tersedia tidak mencukupi untuk {$inventory->name}. Diminta: {$requested} unit, tersedia: {$available} unit (aset fisik: {$inventory->quantity}, rusak: {$inventory->damagedQuantity()}, masih dipinjam: {$inventory->reservedQuantity()}).",
                 ]);
             }
 

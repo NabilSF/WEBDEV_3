@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AdminLoanController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\LoanReturnController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\FrontendPreviewController;
 use App\Http\Controllers\InventoryController;
@@ -32,11 +34,20 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             ->parameters(['mahasiswa' => 'student'])
             ->except(['show']);
 
+        // BL-09 Pengembalian — daftar alat yang masih dipinjam + riwayat
+        Route::get('/pengembalian', [LoanReturnController::class, 'index'])->name('returns.index');
+
+        // BL-10 Laporan — riwayat transaksi dengan filter + ekspor CSV
+        Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/laporan/ekspor', [ReportController::class, 'export'])->name('reports.export');
+
         Route::prefix('peminjaman')->name('loans.')->group(function (): void {
             Route::get('/', [AdminLoanController::class, 'index'])->name('index');
             Route::get('/{loan}', [AdminLoanController::class, 'show'])->name('show');
             Route::patch('/{loan}/approve', [AdminLoanController::class, 'approve'])->name('approve');
             Route::patch('/{loan}/reject', [AdminLoanController::class, 'reject'])->name('reject');
+            // BL-09 Pengembalian
+            Route::post('/{loan}/pengembalian', [LoanReturnController::class, 'store'])->name('returns.store');
         });
     });
 });
