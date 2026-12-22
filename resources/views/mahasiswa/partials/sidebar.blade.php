@@ -40,5 +40,11 @@
             <i class="bi bi-clock-history"></i>
             <span>Riwayat Peminjaman</span>
         </a>
+
+        <a href="{{ route('mahasiswa.clearance') }}"
+           class="inv-nav-link {{ request()->routeIs('mahasiswa.clearance*') ? 'active' : '' }}">
+            <i class="bi bi-file-earmark-check-fill"></i>
+            <span>Surat Bebas Lab</span>
+        </a>
     </nav>
 </aside>

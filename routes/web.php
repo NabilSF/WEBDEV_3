@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminLoanController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\LabClearanceController;
 use App\Http\Controllers\FrontendPreviewController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\LocationController;
@@ -31,6 +32,9 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             ->names('students')
             ->parameters(['mahasiswa' => 'student'])
             ->except(['show']);
+        Route::get('/mahasiswa/{student}/surat-bebas-lab', [LabClearanceController::class, 'show'])->name('clearance.show');
+        Route::post('/mahasiswa/{student}/surat-bebas-lab', [LabClearanceController::class, 'issue'])->name('clearance.issue');
+        Route::get('/surat-bebas-lab/{letter}/unduh', [LabClearanceController::class, 'download'])->name('clearance.download');
 
         Route::prefix('peminjaman')->name('loans.')->group(function (): void {
             Route::get('/', [AdminLoanController::class, 'index'])->name('index');
