@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Inventory extends Model
 {
@@ -31,6 +32,7 @@ class Inventory extends Model
     {
         return [
             'quantity' => 'integer',
+            'damaged_quantity' => 'integer',
         ];
     }
 
@@ -51,29 +53,45 @@ class Inventory extends Model
 
     public function activeLoans(): HasMany
     {
-        return $this->hasMany(Loan::class)->whereIn('status', [
-            MahasiswaLoanStatus::DISETUJUI,
-            MahasiswaLoanStatus::DIPINJAM,
-        ]);
+        return $this->hasMany(Loan::class)->whereIn('status', MahasiswaLoanStatus::ACTIVE);
+    }
+
+    /** Pengembalian (sebagian) dari peminjaman yang masih aktif. */
+    public function activeLoanReturns(): HasManyThrough
+    {
+        return $this->hasManyThrough(LoanReturn::class, Loan::class)
+            ->whereIn('loans.status', MahasiswaLoanStatus::ACTIVE);
     }
 
     public function scopeWithAvailableStock(Builder $query): Builder
     {
-        return $query->withSum('activeLoans', 'jumlah');
+        return $query->withSum('activeLoans', 'jumlah')
+            ->withSum('activeLoanReturns', 'quantity');
     }
 
+    /** Unit yang masih dipegang peminjam = jumlah dipinjam - yang sudah kembali. */
     public function reservedQuantity(): int
     {
-        if (array_key_exists('active_loans_sum_jumlah', $this->attributes)) {
-            return (int) ($this->attributes['active_loans_sum_jumlah'] ?? 0);
-        }
+        $borrowed = array_key_exists('active_loans_sum_jumlah', $this->attributes)
+            ? (int) ($this->attributes['active_loans_sum_jumlah'] ?? 0)
+            : (int) $this->activeLoans()->sum('jumlah');
 
-        return (int) $this->activeLoans()->sum('jumlah');
+        $returned = array_key_exists('active_loan_returns_sum_quantity', $this->attributes)
+            ? (int) ($this->attributes['active_loan_returns_sum_quantity'] ?? 0)
+            : (int) $this->activeLoanReturns()->sum('loan_returns.quantity');
+
+        return max(0, $borrowed - $returned);
+    }
+
+    /** Unit rusak/dalam perbaikan, tidak dihitung sebagai stok siap pinjam (BR-06). */
+    public function damagedQuantity(): int
+    {
+        return (int) ($this->damaged_quantity ?? 0);
     }
 
     public function availableQuantity(): int
     {
-        return max(0, (int) $this->quantity - $this->reservedQuantity());
+        return max(0, (int) $this->quantity - $this->damagedQuantity() - $this->reservedQuantity());
     }
 
     public function isBorrowable(): bool

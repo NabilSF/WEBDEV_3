@@ -57,6 +57,7 @@ class AdminLoanController extends Controller
     {
         $loan->load([
             'inventory' => fn ($query) => $query->with(['category', 'location'])->withAvailableStock(),
+            'returns' => fn ($query) => $query->with('recorder')->latest('returned_at'),
         ]);
 
         return view('admin.loans.show', [

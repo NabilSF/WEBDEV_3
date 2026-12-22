@@ -10,13 +10,22 @@ class MahasiswaLoanStatus
     public const DISETUJUI = 'disetujui';
     public const DITOLAK = 'ditolak';
     public const DIPINJAM = 'dipinjam';
+    public const SEBAGIAN = 'sebagian';
     public const SELESAI = 'selesai';
+
+    /** Status yang alatnya masih berada di peminjam (stok masih terpakai). */
+    public const ACTIVE = [
+        self::DISETUJUI,
+        self::DIPINJAM,
+        self::SEBAGIAN,
+    ];
 
     public const LABELS = [
         self::MENUNGGU => 'Menunggu Persetujuan',
         self::DISETUJUI => 'Disetujui',
         self::DITOLAK => 'Ditolak',
         self::DIPINJAM => 'Sedang Dipinjam',
+        self::SEBAGIAN => 'Sebagian Dikembalikan',
         self::SELESAI => 'Selesai',
     ];
 
@@ -32,6 +41,7 @@ class MahasiswaLoanStatus
             self::DISETUJUI => 'inv-loan-disetujui',
             self::DITOLAK => 'inv-loan-ditolak',
             self::DIPINJAM => 'inv-loan-dipinjam',
+            self::SEBAGIAN => 'inv-loan-dipinjam',
             self::SELESAI => 'inv-loan-selesai',
             default => 'inv-loan-selesai',
         };
