@@ -12,9 +12,12 @@ class HistoryController extends Controller
 {
     public function index(Request $request): View
     {
-        $nim = (string) $request->session()->get('student.nim');
+        // Mengambil NIM dari akun mahasiswa yang sedang login
+        $nim = (string) $request->user()->nim;
+
         $status = $request->query('status');
 
+        // Mengambil riwayat peminjaman berdasarkan NIM
         $loans = Loan::with('inventory')
             ->where('nim', $nim)
             ->when(

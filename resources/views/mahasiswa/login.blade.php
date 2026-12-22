@@ -27,26 +27,30 @@
 
             @include('partials.flash')
 
-            <form method="POST" action="{{ route('mahasiswa.authenticate') }}" novalidate>
+            <form method="POST" action="{{ route('mahasiswa.authenticate') }}">
                 @csrf
 
                 <div class="mb-3">
-                    <label for="nama" class="form-label">Nama Lengkap</label>
-                    <input type="text" id="nama" name="nama"
-                           value="{{ old('nama') }}"
-                           class="form-control @error('nama') is-invalid @enderror"
-                           placeholder="Masukkan nama lengkap" autofocus>
-                    @error('nama') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    <label for="email" class="form-label">Email Kampus</label>
+                    <input type="email" id="email" name="email"
+                           value="{{ old('email') }}"
+                           class="form-control @error('email') is-invalid @enderror"
+                           placeholder="nama@student.uns.ac.id"
+                           autocomplete="username" required autofocus>
+                    @error('email')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="mb-4">
-                    <label for="nim" class="form-label">NIM</label>
-                    <input type="text" id="nim" name="nim"
-                           value="{{ old('nim') }}"
-                           class="form-control @error('nim') is-invalid @enderror"
-                           placeholder="Contoh: K3522001">
-                    @error('nim') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    <div class="form-text">Gunakan nama dan NIM yang telah didaftarkan admin laboratorium.</div>
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password"
+                           class="form-control @error('password') is-invalid @enderror"
+                           placeholder="Masukkan password"
+                           autocomplete="current-password" required>
+                    @error('password')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <button type="submit" class="btn btn-inv-primary w-100 py-2">
@@ -54,8 +58,14 @@
                 </button>
             </form>
 
-            <div class="text-center mt-4 pt-3 border-top small text-muted">
-                Petugas laboratorium? <a href="{{ route('admin.login') }}" class="text-decoration-none fw-semibold">Masuk sebagai admin</a>
+            <div class="text-center mt-3 small text-muted">
+                Belum punya akun?
+                <a href="{{ route('mahasiswa.register') }}" class="text-decoration-none fw-semibold">Daftar sekarang</a>
+            </div>
+
+            <div class="text-center mt-3 pt-3 border-top small text-muted">
+                Petugas laboratorium?
+                <a href="{{ route('admin.login') }}" class="text-decoration-none fw-semibold">Masuk sebagai admin</a>
             </div>
         </div>
     </div>

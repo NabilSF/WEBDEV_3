@@ -10,7 +10,9 @@
 
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <p class="text-muted mb-0 small">Semua pengajuan peminjaman atas NIM <strong>{{ session('student.nim') }}</strong>.</p>
+        <p class="text-muted mb-0 small">
+            Semua pengajuan peminjaman atas NIM <strong>{{ auth()->user()->nim }}</strong>.
+        </p>
         <a href="{{ route('mahasiswa.loans.create') }}" class="btn btn-inv-primary">
             <i class="bi bi-plus-lg me-1"></i>Ajukan Peminjaman
         </a>
@@ -23,12 +25,16 @@
                     <select name="status" class="form-select" aria-label="Filter status">
                         <option value="">Semua Status</option>
                         @foreach ($statuses as $value => $label)
-                            <option value="{{ $value }}" {{ request('status') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                            <option value="{{ $value }}" {{ request('status') === $value ? 'selected' : '' }}>
+                                {{ $label }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
                 <div class="col-4 col-md-auto d-flex gap-2">
-                    <button type="submit" class="btn btn-inv-navy"><i class="bi bi-funnel me-1"></i>Terapkan</button>
+                    <button type="submit" class="btn btn-inv-navy">
+                        <i class="bi bi-funnel me-1"></i>Terapkan
+                    </button>
                     @if (request('status'))
                         <a href="{{ route('mahasiswa.history') }}" class="btn btn-outline-secondary">Reset</a>
                     @endif
@@ -57,8 +63,12 @@
                                 <td class="fw-semibold text-dark">{{ $loan->barang }}</td>
                                 <td class="text-center">{{ $loan->jumlah ?? 1 }}</td>
                                 <td class="text-muted">{{ \App\Support\MahasiswaLoanStatus::formatDate($loan->tanggal_peminjaman) }}</td>
-                                <td class="text-muted">{{ \App\Support\MahasiswaLoanStatus::formatTime($loan->jam_mulai) }}&ndash;{{ \App\Support\MahasiswaLoanStatus::formatTime($loan->jam_selesai) }}</td>
-                                <td>@include('mahasiswa.partials.loan-status-badge', ['status' => $loan->status])</td>
+                                <td class="text-muted">
+                                    {{ \App\Support\MahasiswaLoanStatus::formatTime($loan->jam_mulai) }}&ndash;{{ \App\Support\MahasiswaLoanStatus::formatTime($loan->jam_selesai) }}
+                                </td>
+                                <td>
+                                    @include('mahasiswa.partials.loan-status-badge', ['status' => $loan->status])
+                                </td>
                                 <td class="small {{ $loan->status === 'ditolak' ? 'text-danger' : 'text-muted' }}">
                                     {{ $loan->catatan_admin ?: '-' }}
                                 </td>
@@ -69,7 +79,10 @@
             </div>
 
             <div class="px-4 py-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
-                <span>Menampilkan <strong>{{ $loans->count() }}</strong> dari <strong>{{ $loans->total() }}</strong> pengajuan</span>
+                <span>
+                    Menampilkan <strong>{{ $loans->count() }}</strong> dari
+                    <strong>{{ $loans->total() }}</strong> pengajuan
+                </span>
                 <div>{{ $loans->links() }}</div>
             </div>
         @else

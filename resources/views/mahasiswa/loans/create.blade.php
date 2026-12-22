@@ -27,27 +27,27 @@
                 @csrf
 
                 <div class="row g-3">
-                    {{-- Nama (dari session) --}}
+                    {{-- Nama dari akun mahasiswa --}}
                     <div class="col-md-6">
                         <label for="nama" class="form-label fw-semibold">Nama Lengkap</label>
                         <input
                             type="text"
                             id="nama"
                             name="nama"
-                            value="{{ session('student.nama') }}"
+                            value="{{ auth()->user()->name }}"
                             class="form-control"
                             readonly
                         >
                     </div>
 
-                    {{-- NIM (dari session) --}}
+                    {{-- NIM dari akun mahasiswa --}}
                     <div class="col-md-6">
                         <label for="nim" class="form-label fw-semibold">NIM</label>
                         <input
                             type="text"
                             id="nim"
                             name="nim"
-                            value="{{ session('student.nim') }}"
+                            value="{{ auth()->user()->nim }}"
                             class="form-control"
                             readonly
                         >
@@ -70,7 +70,10 @@
                                 </option>
                             @endforeach
                         </select>
-                        @error('inventory_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        @error('inventory_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+
                         @if ($availableItems->isEmpty())
                             <div class="form-text text-danger">Saat ini belum ada alat berkondisi Baik dengan stok tersedia.</div>
                         @else
@@ -90,7 +93,9 @@
                             class="form-control @error('jumlah') is-invalid @enderror"
                             required
                         >
-                        @error('jumlah') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        @error('jumlah')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     {{-- Tanggal --}}
@@ -104,7 +109,9 @@
                             class="form-control @error('tanggal_peminjaman') is-invalid @enderror"
                             required
                         >
-                        @error('tanggal_peminjaman') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        @error('tanggal_peminjaman')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     {{-- Jam Mulai --}}
@@ -118,7 +125,9 @@
                             class="form-control @error('jam_mulai') is-invalid @enderror"
                             required
                         >
-                        @error('jam_mulai') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        @error('jam_mulai')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
 
                     {{-- Jam Selesai --}}
@@ -132,7 +141,9 @@
                             class="form-control @error('jam_selesai') is-invalid @enderror"
                             required
                         >
-                        @error('jam_selesai') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        @error('jam_selesai')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
 

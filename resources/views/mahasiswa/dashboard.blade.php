@@ -13,9 +13,9 @@
         <div class="row align-items-center g-3">
             <div class="col-lg-7">
                 <span class="badge bg-white bg-opacity-25 text-white mb-2 px-2 py-1 fw-semibold">
-                    <i class="bi bi-mortarboard-fill me-1"></i>NIM {{ session('student.nim') }}
+                    <i class="bi bi-mortarboard-fill me-1"></i>NIM {{ auth()->user()->nim }}
                 </span>
-                <h2 class="h4 fw-bold mb-1">Halo, {{ session('student.nama') }}!</h2>
+                <h2 class="h4 fw-bold mb-1">Halo, {{ auth()->user()->name }}!</h2>
                 <p class="mb-0 text-white-50 small">
                     Pantau status pengajuan peminjaman alat, lihat alat yang tersedia, dan ajukan peminjaman baru dari satu tempat.
                 </p>

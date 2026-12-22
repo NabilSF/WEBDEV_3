@@ -50,7 +50,8 @@ class LoanRequestController extends Controller
             'jam_selesai.after' => 'Jam selesai harus setelah jam mulai.',
         ]);
 
-        $inventory = Inventory::withAvailableStock()->findOrFail($validated['inventory_id']);
+        $inventory = Inventory::withAvailableStock()
+            ->findOrFail($validated['inventory_id']);
 
         if ($inventory->condition !== 'Baik') {
             throw ValidationException::withMessages([
@@ -67,9 +68,12 @@ class LoanRequestController extends Controller
             ]);
         }
 
+        // Mengambil identitas dari akun mahasiswa yang sedang login
+        $student = $request->user();
+
         Loan::create([
-            'nama' => (string) $request->session()->get('student.nama'),
-            'nim' => (string) $request->session()->get('student.nim'),
+            'nama' => $student->name,
+            'nim' => $student->nim,
             'inventory_id' => $inventory->id,
             'barang' => $inventory->name,
             'jumlah' => $requestedQty,

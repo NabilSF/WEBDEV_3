@@ -1,8 +1,10 @@
 @php
-    $studentName = session('student.nama', 'Mahasiswa');
-    $studentNim = session('student.nim', '-');
+    $studentName = auth()->user()->name ?? 'Mahasiswa';
+    $studentNim = auth()->user()->nim ?? '-';
+
     $initials = collect(preg_split('/\s+/', trim((string) $studentName)))
-        ->filter()->take(2)
+        ->filter()
+        ->take(2)
         ->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))
         ->implode('');
 @endphp

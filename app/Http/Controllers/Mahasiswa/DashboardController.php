@@ -13,19 +13,28 @@ class DashboardController extends Controller
 {
     public function index(Request $request): View
     {
-        $nim = (string) $request->session()->get('student.nim');
+        // Mengambil NIM dari akun mahasiswa yang sedang login
+        $nim = (string) $request->user()->nim;
+
+        // Mengambil data peminjaman berdasarkan NIM
         $loans = Loan::where('nim', $nim);
 
+        // Statistik peminjaman mahasiswa
         $stats = [
             'total' => (clone $loans)->count(),
-            'menunggu' => (clone $loans)->where('status', MahasiswaLoanStatus::MENUNGGU)->count(),
+            'menunggu' => (clone $loans)
+                ->where('status', MahasiswaLoanStatus::MENUNGGU)
+                ->count(),
             'aktif' => (clone $loans)->whereIn('status', [
                 MahasiswaLoanStatus::DISETUJUI,
                 MahasiswaLoanStatus::DIPINJAM,
             ])->count(),
-            'ditolak' => (clone $loans)->where('status', MahasiswaLoanStatus::DITOLAK)->count(),
+            'ditolak' => (clone $loans)
+                ->where('status', MahasiswaLoanStatus::DITOLAK)
+                ->count(),
         ];
 
+        // Peminjaman terdekat
         $nextLoan = (clone $loans)
             ->whereIn('status', [
                 MahasiswaLoanStatus::DISETUJUI,
@@ -36,8 +45,13 @@ class DashboardController extends Controller
             ->orderBy('jam_mulai')
             ->first();
 
-        $recentLoans = (clone $loans)->latest()->limit(5)->get();
+        // Riwayat peminjaman terbaru
+        $recentLoans = (clone $loans)
+            ->latest()
+            ->limit(5)
+            ->get();
 
+        // Inventaris yang tersedia
         $availableItems = Inventory::with(['category', 'location'])
             ->withAvailableStock()
             ->where('condition', 'Baik')
@@ -48,6 +62,9 @@ class DashboardController extends Controller
             ->take(4)
             ->values();
 
-        return view('mahasiswa.dashboard', compact('stats', 'nextLoan', 'recentLoans', 'availableItems'));
+        return view(
+            'mahasiswa.dashboard',
+            compact('stats', 'nextLoan', 'recentLoans', 'availableItems')
+        );
     }
 }
